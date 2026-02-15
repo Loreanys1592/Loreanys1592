@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>✨ Nuestra fecha ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffb6c1, #ff99cc);
+      min-height: 100vh;
+      min-height: 100dvh; /* Para móviles modernos */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+      overflow: hidden;
+      padding: 10px;
+    }
+    
+    /* Fondo con brillitos */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 20%),
+                  radial-gradient(circle at 80% 70%, rgba(255,200,230,0.4) 0%, transparent 30%),
+                  radial-gradient(circle at 40% 20%, rgba(255,150,200,0.3) 0%, transparent 25%);
+      pointer-events: none;
+      animation: brillos 8s ease-in-out infinite;
+    }
+    
+    @keyframes brillos {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+      gap: clamp(10px, 3vh, 20px);
+    }
+    
+    .titulo {
+      font-size: clamp(20px, 6vw, 28px);
+      font-weight: 600;
+      color: #59001e;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(5px);
+      padding: clamp(10px, 3vw, 15px) clamp(15px, 5vw, 30px);
+      border-radius: 60px;
+      border: 2px solid white;
+      box-shadow: 0 5px 0 #b3003a;
+      letter-spacing: 1px;
+      width: fit-content;
+      max-width: 90%;
+      margin: 0 auto;
+      white-space: nowrap;
+    }
+    
+    /* Para pantallas muy pequeñas */
+    @media (max-width: 350px) {
+      .titulo {
+        white-space: normal;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+    }
+    
+    .heart-animation {
+      width: min(80vw, 400px);
+      height: min(80vw, 400px);
+      position: relative;
+      filter: drop-shadow(0 0 30px rgba(255, 62, 62, 0.5));
+      animation: flotar 4s ease-in-out infinite;
+    }
+    
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    dotlottie-wc {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    
+    .dials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 2vw, 20px);
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: clamp(12px, 3vw, 20px) clamp(15px, 4vw, 30px);
+      border-radius: 80px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 20px rgba(255, 20, 80, 0.3);
+      width: fit-content;
+      max-width: 95%;
+      flex-wrap: wrap;
+      margin: 0 auto;
+    }
+    
+    .dial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .dial button {
+      background: linear-gradient(145deg, #fff0f5, #ffe4ec);
+      border: 2px solid #ffb6c1;
+      padding: clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 12px);
+      margin: 4px;
+      cursor: pointer;
+      border-radius: 40px;
+      font-size: clamp(18px, 5vw, 24px);
+      color: #ff4d6d;
+      box-shadow: 0 4px 0 #ff99aa;
+      transition: all 0.1s ease;
+      width: clamp(45px, 12vw, 65px);
+      height: clamp(40px, 10vw, 55px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    
+    .dial button:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #ff99aa;
+    }
+    
+    .number {
+      font-size: clamp(28px, 8vw, 42px);
+      font-weight: 800;
+      color: #330014;
+      background: linear-gradient(145deg, #ffffff, #fff0f5);
+      padding: clamp(5px, 1.5vw, 8px) clamp(8px, 2vw, 15px);
+      border-radius: 40px;
+      min-width: clamp(50px, 14vw, 80px);
+      text-align: center;
+      box-shadow: inset 0 -3px 0 #ffb6c1;
+      border: 2px solid #ffccd5;
+      font-family: 'Courier New', monospace;
+      margin: 5px 0;
+    }
+    
+    @media (max-width: 380px) {
+      .number {
+        min-width: 45px;
+        font-size: 24px;
+        padding: 4px 4px;
+      }
+      
+      .dial button {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+    }
+  </style>
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="titulo">✨ Ingresa la fecha correcta ✨</div>
+    
+    <div class="heart-animation">
+      <dotlottie-wc 
+        src="https://lottie.host/f3ac8843-bfb7-45e1-8d15-9df2f09ad600/LjDd64VraR.lottie" 
+        autoplay loop>
+      </dotlottie-wc>
+    </div>
+    
+    <div class="dials">
+      <div class="dial">
+        <button onclick="changeNumber(0, 1)">❤️</button>
+        <div class="number" id="dial0">00</div>
+        <button onclick="changeNumber(0, -1)">❤️</button>
+      </div>
+      <div class="dial">
+        <button onclick="changeNumber(1, 1)">❤️</button>
+        <div class="number" id="dial1">00</div>
+        <button onclick="changeNumber(1, -1)">❤️</button>
+      </div>
+      <div class="dial">
+        <button onclick="changeNumber(2, 1)">❤️</button>
+        <div class="number" id="dial2">00</div>
+        <button onclick="changeNumber(2, -1)">❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FECHA_CORRECTA = ['15', '02', '22'];
+    let values = [0, 0, 0];
+    const dialElements = [
+      document.getElementById('dial0'),
+      document.getElementById('dial1'),
+      document.getElementById('dial2')
+    ];
+    
+    for (let i = 0; i < 3; i++) {
+      dialElements[i].textContent = values[i].toString().padStart(2, '0');
+    }
+    
+    function verificarFecha() {
+      const dia = values[0].toString().padStart(2, '0');
+      const mes = values[1].toString().padStart(2, '0');
+      const ano = values[2].toString().padStart(2, '0');
+      
+      if (dia === FECHA_CORRECTA[0] && mes === FECHA_CORRECTA[1] && ano === FECHA_CORRECTA[2]) {
+        const mensaje = document.createElement('div');
+        mensaje.textContent = '💖 ¡Fecha correcta! Redirigiendo... 💖';
+        mensaje.style.position = 'fixed';
+        mensaje.style.top = '50%';
+        mensaje.style.left = '50%';
+        mensaje.style.transform = 'translate(-50%, -50%)';
+        mensaje.style.background = 'rgba(255, 255, 255, 0.95)';
+        mensaje.style.padding = 'clamp(15px, 5vw, 30px) clamp(20px, 6vw, 50px)';
+        mensaje.style.borderRadius = '60px';
+        mensaje.style.fontSize = 'clamp(16px, 5vw, 24px)';
+        mensaje.style.fontWeight = 'bold';
+        mensaje.style.color = '#ff1a4f';
+        mensaje.style.boxShadow = '0 10px 30px rgba(255,0,0,0.5)';
+        mensaje.style.zIndex = '10000';
+        mensaje.style.textAlign = 'center';
+        mensaje.style.width = '80%';
+        mensaje.style.maxWidth = '400px';
+        document.body.appendChild(mensaje);
+        
+        setTimeout(() => {
+          window.location.href = 'alex.html';
+        }, 1500);
+      }
+    }
+    
+    function changeNumber(dial, delta) {
+      values[dial] = (values[dial] + delta + 100) % 100;
+      dialElements[dial].textContent = values[dial].toString().padStart(2, '0');
+      
+      dialElements[dial].style.transform = 'scale(1.2)';
+      dialElements[dial].style.transition = 'transform 0.1s';
+      setTimeout(() => {
+        dialElements[dial].style.transform = 'scale(1)';
+      }, 100);
+      
+      if (event) {
+        event.target.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+          event.target.style.transform = 'scale(1)';
+        }, 100);
+      }
+      
+      verificarFecha();
+    }
+  </script>
+</body>
+</html>

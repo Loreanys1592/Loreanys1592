@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Para ti 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(145deg, #ffb6c1, #ff99cc);
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 0%, transparent 20%),
+                        radial-gradient(circle at 90% 70%, rgba(255,200,230,0.4) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        .carta-container {
+            position: relative;
+            width: 100%;
+            max-width: min(600px, 95%);
+            z-index: 10;
+            animation: aparecer 1.5s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .carta {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: clamp(20px, 5vw, 30px);
+            padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 30px);
+            box-shadow: 0 15px 30px rgba(255, 20, 80, 0.3), 
+                        0 0 0 2px white,
+                        0 0 0 5px #ff99cc;
+            border: 2px solid #ffb6c1;
+            position: relative;
+        }
+
+        .cinta {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            background: linear-gradient(145deg, #ff99cc, #ff66b2);
+            width: min(120px, 40%);
+            height: 24px;
+            border-radius: 30px;
+            box-shadow: 0 4px 0 #b3005c;
+            border: 2px solid white;
+            z-index: 20;
+        }
+
+        .cinta::before, .cinta::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: inherit;
+            border-radius: 50%;
+            border: 2px solid white;
+            top: -6px;
+            box-shadow: 0 4px 0 #b3005c;
+        }
+
+        .cinta::before { left: -10px; }
+        .cinta::after { right: -10px; }
+
+        .sello {
+            position: absolute;
+            top: clamp(15px, 4vw, 25px);
+            right: clamp(15px, 4vw, 25px);
+            width: clamp(40px, 10vw, 50px);
+            height: clamp(40px, 10vw, 50px);
+            background: linear-gradient(145deg, #ff4d6d, #c41e3a);
+            border-radius: 50%;
+            border: 2px solid #ffd700;
+            box-shadow: 0 4px 0 #8b0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(20px, 5vw, 24px);
+            transform: rotate(15deg);
+            z-index: 15;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: clamp(15px, 4vh, 25px);
+        }
+
+        .encabezado h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(28px, 7vw, 36px);
+            color: #ff1a4f;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .encabezado h2 {
+            font-size: clamp(14px, 4vw, 18px);
+            color: #666;
+            font-style: italic;
+        }
+
+        .encabezado::before, .encabezado::after {
+            content: '❤️';
+            font-size: clamp(14px, 4vw, 16px);
+            margin: 0 5px;
+            opacity: 0.6;
+        }
+
+        .contenido {
+            font-size: clamp(14px, 4vw, 16px);
+            line-height: 1.6;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .contenido p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(22px, 6vw, 28px);
+            color: #ff1a4f;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .flores {
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 15px);
+            font-size: clamp(18px, 5vw, 22px);
+            opacity: 0.5;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .boton-volver {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: linear-gradient(145deg, #ff4d6d, #ff1a4f);
+            color: white;
+            font-size: clamp(14px, 4vw, 16px);
+            font-weight: 700;
+            font-style: italic;
+            padding: clamp(8px, 2.5vw, 10px) clamp(20px, 5vw, 25px);
+            border-radius: 50px;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #990033;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .boton:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #990033;
+        }
+
+        .corazon-flotante {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.2);
+            font-size: clamp(15px, 4vw, 20px);
+            pointer-events: none;
+            animation: flotar 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="corazon-flotante" style="left: 10%;">❤️</div>
+    <div class="corazon-flotante" style="left: 30%; animation-delay: 2s;">💖</div>
+    <div class="corazon-flotante" style="left: 50%; animation-delay: 4s;">💗</div>
+    <div class="corazon-flotante" style="left: 70%; animation-delay: 1s;">💓</div>
+    <div class="corazon-flotante" style="left: 90%; animation-delay: 3s;">💕</div>
+
+    <div class="carta-container">
+        <div class="carta">
+            <div class="cinta"></div>
+            <div class="sello">💌</div>
+            
+            <div class="encabezado">
+                <h1>Mi Amor</h1>
+                <h2>15 · 02 · 22</h2>
+            </div>
+            
+            <div class="contenido">
+                <p>Desde aquel <strong>15 de febrero de 2022</strong>, mi vida cambió por completo. Ese día, sin saberlo, encontré a la persona que cambiaría mi vida.</p>
+                <p>Cada momento, cada pelea a tu lado es un tesoro que guardo en lo más profundo de mi ser. Tus sonrisas, tus abrazos, tu forma de ser... No hay día en que no agradezca por haberte conocido.</p>
+                <p>Esta galería de recuerdos es solo una pequeña muestra de todo lo que hemos vivido. Y esto es solo el comienzo de nuestra historia.</p>
+                <p>Te amo mi amor</p>
+            </div>
+            
+            <div class="firma">
+                Con todo mi amor,<br>Tu persona especial 💕
+            </div>
+            
+            <div class="flores">
+                <span>🌹</span> <span>🌸</span> <span>🌺</span> <span>🌷</span> <span>💐</span>
+            </div>
+        </div>
+        
+        <div class="boton-volver">
+            <a href="galaxia.html" class="boton">💕 Siguiente 💕</a>
+        </div>
+    </div>
+</body>
+</html>
